@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lê Bá Tùng — Frontend Developer</title>
+  <link rel="icon" type="image/x-icon" href="lighting.png">
+  <style>
+    /* ... Giữ nguyên toàn bộ CSS của bạn ở đây ... */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0d0d0f; --bg2: #141416; --bg3: #1c1c1f;
+      --border: rgba(255,255,255,0.08); --border2: rgba(255,255,255,0.15);
+      --text: #f0f0f0; --muted: #888; --accent: #6366f1;
+      --accent2: #8b5cf6; --accent3: #06b6d4; --green: #10b981;
+      --card-bg: #18181b;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg); color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.6; overflow-x: hidden;
+    }
+    body::before {
+      content: ''; position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none; z-index: 0;
+    }
+    /* (Các style còn lại giữ nguyên như code cũ của bạn) */
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 1.2rem 5%; backdrop-filter: blur(20px); background: rgba(13,13,15,0.8); border-bottom: 1px solid var(--border); transition: all 0.3s; }
+    nav.scrolled { background: rgba(13,13,15,0.95); }
+    .nav-logo { font-size: 1.1rem; font-weight: 700; background: linear-gradient(135deg, var(--accent), var(--accent3)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; text-decoration: none; }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.9rem; letter-spacing: 0.02em; transition: color 0.2s; position: relative; }
+    .nav-links a::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 1px; background: var(--accent); transition: width 0.3s; }
+    .nav-links a:hover { color: var(--text); }
+    .nav-links a:hover::after { width: 100%; }
+    #hero { min-height: 100vh; display: flex; align-items: center; padding: 0 5%; position: relative; overflow: hidden; }
+    .hero-glow { position: absolute; width: 600px; height: 600px; border-radius: 50%; filter: blur(120px); opacity: 0.15; pointer-events: none; animation: floatGlow 8s ease-in-out infinite; }
+    .hero-glow-1 { background: var(--accent); top: -100px; left: -100px; }
+    .hero-glow-2 { background: var(--accent3); bottom: -100px; right: -100px; animation-delay: -4s; }
+    @keyframes floatGlow { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(30px, 20px) scale(1.05); } }
+    .hero-content { position: relative; z-index: 1; max-width: 700px; }
+    .hero-tag { display: inline-flex; align-items: center; gap: 8px; background: rgba(99,102,241,0.1); border: 1px solid rgba(99,102,241,0.3); border-radius: 100px; padding: 6px 16px; font-size: 0.82rem; color: #a5b4fc; margin-bottom: 1.5rem; opacity: 0; animation: fadeUp 0.6s 0.2s forwards; }
+    .hero-tag .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); animation: pulse 2s infinite; }
+    @keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(16,185,129,0.6); } 50% { box-shadow: 0 0 0 6px rgba(16,185,129,0); } }
+    .hero-name { font-size: clamp(2.8rem, 7vw, 5rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; margin-bottom: 0.5rem; opacity: 0; animation: fadeUp 0.7s 0.35s forwards; }
+    .hero-title { font-size: clamp(1.4rem, 3.5vw, 2.2rem); font-weight: 400; color: var(--muted); margin-bottom: 1.5rem; opacity: 0; animation: fadeUp 0.7s 0.5s forwards; }
+    .hero-title span { background: linear-gradient(90deg, var(--accent), var(--accent3)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-weight: 600; }
+    .hero-desc { font-size: 1.05rem; color: var(--muted); max-width: 520px; margin-bottom: 2.5rem; opacity: 0; animation: fadeUp 0.7s 0.65s forwards; }
+    .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; opacity: 0; animation: fadeUp 0.7s 0.8s forwards; }
+    .btn-primary { display: inline-flex; align-items: center; gap: 8px; background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff; padding: 0.8rem 1.8rem; border-radius: 100px; font-size: 0.95rem; font-weight: 600; text-decoration: none; transition: transform 0.2s, box-shadow 0.2s; box-shadow: 0 0 30px rgba(99,102,241,0.3); }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 40px rgba(99,102,241,0.5); }
+    .btn-secondary { display: inline-flex; align-items: center; gap: 8px; background: transparent; color: var(--text); padding: 0.8rem 1.8rem; border-radius: 100px; font-size: 0.95rem; font-weight: 500; text-decoration: none; border: 1px solid var(--border2); transition: all 0.2s; }
+    .btn-secondary:hover { border-color: var(--accent); color: #a5b4fc; background: rgba(99,102,241,0.05); }
+    .hero-badges { position: absolute; right: 5%; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 1rem; opacity: 0; animation: fadeLeft 0.8s 1s forwards; }
+    @media (max-width: 900px) { .hero-badges { display: none; } }
+    .tech-badge { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 10px 16px; font-size: 0.82rem; color: var(--muted); font-weight: 500; transition: all 0.3s; animation: floatBadge 4s ease-in-out infinite; }
+    .tech-badge:nth-child(2) { animation-delay: -1s; margin-left: 20px; }
+    .tech-badge:nth-child(3) { animation-delay: -2s; }
+    .tech-badge:nth-child(4) { animation-delay: -3s; margin-left: 20px; }
+    .tech-badge:hover { border-color: var(--accent); color: var(--text); transform: translateX(-5px) !important; }
+    @keyframes floatBadge { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+    section { padding: 6rem 5%; position: relative; z-index: 1; }
+    .section-header { text-align: center; margin-bottom: 4rem; }
+    .section-tag { display: inline-block; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #a5b4fc; margin-bottom: 0.8rem; }
+    .section-title { font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
+    #about { background: var(--bg2); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; max-width: 1100px; margin: 0 auto; }
+    @media (max-width: 768px) { .about-grid { grid-template-columns: 1fr; gap: 2rem; } }
+    .about-text p { color: var(--muted); font-size: 1.05rem; margin-bottom: 1.2rem; line-height: 1.8; }
+    .about-text p strong { color: var(--text); font-weight: 600; }
+    .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .stat-card { background: var(--bg3); border: 1px solid var(--border); border-radius: 16px; padding: 1.4rem; text-align: center; transition: all 0.3s; }
+    .stat-card:hover { border-color: var(--accent); transform: translateY(-4px); }
+    .stat-num { font-size: 2rem; font-weight: 800; background: linear-gradient(135deg, var(--accent), var(--accent3)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .stat-label { font-size: 0.82rem; color: var(--muted); margin-top: 4px; }
+    #skills { background: var(--bg); }
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; max-width: 1100px; margin: 0 auto; }
+    .skill-category { background: var(--card-bg); border: 1px solid var(--border); border-radius: 20px; padding: 1.8rem; transition: all 0.3s; }
+    .skill-category:hover { border-color: var(--accent); transform: translateY(-4px); box-shadow: 0 20px 60px rgba(99,102,241,0.1); }
+    .skill-cat-title { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #a5b4fc; margin-bottom: 1.2rem; display: flex; align-items: center; gap: 8px; }
+    .skill-cat-title::before { content: ''; width: 20px; height: 2px; background: var(--accent); border-radius: 2px; }
+    .skill-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip { background: rgba(99,102,241,0.1); border: 1px solid rgba(99,102,241,0.2); color: #c4b5fd; padding: 5px 14px; border-radius: 100px; font-size: 0.82rem; font-weight: 500; transition: all 0.2s; }
+    .chip:hover { background: rgba(99,102,241,0.2); border-color: rgba(99,102,241,0.5); transform: scale(1.05); }
+    .chip.teal { background: rgba(6,182,212,0.1); border-color: rgba(6,182,212,0.2); color: #67e8f9; }
+    .chip.teal:hover { background: rgba(6,182,212,0.2); }
+    .chip.green { background: rgba(16,185,129,0.1); border-color: rgba(16,185,129,0.2); color: #6ee7b7; }
+    .chip.green:hover { background: rgba(16,185,129,0.2); }
+    #experience { background: var(--bg2); }
+    .timeline { max-width: 800px; margin: 0 auto; position: relative; }
+    .timeline::before { content: ''; position: absolute; left: 24px; top: 0; bottom: 0; width: 1px; background: linear-gradient(to bottom, transparent, var(--accent), transparent); }
+    .timeline-item { padding-left: 72px; position: relative; margin-bottom: 3rem; opacity: 0; transform: translateX(-20px); transition: all 0.5s; }
+    .timeline-item.visible { opacity: 1; transform: translateX(0); }
+    .timeline-dot { position: absolute; left: 12px; top: 6px; width: 24px; height: 24px; border-radius: 50%; background: var(--accent); border: 3px solid var(--bg2); box-shadow: 0 0 0 2px var(--accent); }
+    .exp-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 20px; padding: 1.8rem; transition: all 0.3s; }
+    .exp-card:hover { border-color: var(--accent); transform: translateX(4px); }
+    .exp-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 8px; margin-bottom: 0.8rem; }
+    .exp-title { font-size: 1.05rem; font-weight: 700; }
+    .exp-company { font-size: 0.9rem; color: #a5b4fc; font-weight: 500; margin-bottom: 0.3rem; }
+    .exp-date { background: rgba(99,102,241,0.1); border: 1px solid rgba(99,102,241,0.2); color: #a5b4fc; padding: 4px 12px; border-radius: 100px; font-size: 0.78rem; white-space: nowrap; }
+    .exp-list { list-style: none; margin-top: 1rem; }
+    .exp-list li { color: var(--muted); font-size: 0.9rem; padding: 4px 0 4px 20px; position: relative; line-height: 1.6; }
+    .exp-list li::before { content: '→'; position: absolute; left: 0; color: var(--accent); font-size: 0.8rem; }
+    #projects { background: var(--bg); }
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 1.5rem; max-width: 1100px; margin: 0 auto; }
+    @media (max-width: 720px) { .projects-grid { grid-template-columns: 1fr; } }
+    .project-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 24px; padding: 2rem; display: flex; flex-direction: column; gap: 1rem; transition: all 0.3s; position: relative; overflow: hidden; opacity: 0; transform: translateY(30px); transition: opacity 0.5s, transform 0.5s, border-color 0.3s, box-shadow 0.3s; }
+    .project-card.visible { opacity: 1; transform: translateY(0); }
+    .project-card:hover { border-color: var(--accent); box-shadow: 0 30px 80px rgba(99,102,241,0.1); }
+    .project-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--accent), var(--accent3)); opacity: 0; transition: opacity 0.3s; }
+    .project-card:hover::before { opacity: 1; }
+    .project-icon { width: 48px; height: 48px; border-radius: 14px; background: rgba(99,102,241,0.15); border: 1px solid rgba(99,102,241,0.3); display: flex; align-items: center; justify-content: center; font-size: 1.4rem; }
+    .project-name { font-size: 1.1rem; font-weight: 700; }
+    .project-desc { font-size: 0.9rem; color: var(--muted); line-height: 1.7; flex: 1; }
+    .project-stack { display: flex; flex-wrap: wrap; gap: 6px; }
+    .stack-tag { font-size: 0.75rem; font-weight: 500; padding: 3px 10px; border-radius: 100px; background: rgba(6,182,212,0.1); border: 1px solid rgba(6,182,212,0.2); color: #67e8f9; }
+    .project-link { display: inline-flex; align-items: center; gap: 6px; font-size: 0.85rem; font-weight: 600; color: #a5b4fc; text-decoration: none; transition: all 0.2s; }
+    .project-link:hover { color: #fff; gap: 10px; }
+    #education { background: var(--bg2); }
+    .edu-card { max-width: 700px; margin: 0 auto; background: var(--card-bg); border: 1px solid var(--border); border-radius: 24px; padding: 2.4rem; display: flex; gap: 1.5rem; align-items: flex-start; transition: all 0.3s; }
+    .edu-card:hover { border-color: var(--accent); box-shadow: 0 20px 60px rgba(99,102,241,0.1); }
+    .edu-icon { width: 60px; height: 60px; flex-shrink: 0; border-radius: 16px; background: rgba(99,102,241,0.15); border: 1px solid rgba(99,102,241,0.3); display: flex; align-items: center; justify-content: center; font-size: 1.8rem; }
+    .edu-degree { font-size: 1.1rem; font-weight: 700; margin-bottom: 4px; }
+    .edu-school { color: #a5b4fc; font-size: 0.95rem; font-weight: 500; margin-bottom: 4px; }
+    .edu-meta { color: var(--muted); font-size: 0.88rem; }
+    .certs { max-width: 700px; margin: 1.5rem auto 0; display: flex; flex-wrap: wrap; gap: 10px; }
+    .cert-chip { background: var(--card-bg); border: 1px solid var(--border); border-radius: 100px; padding: 8px 18px; font-size: 0.84rem; color: var(--muted); transition: all 0.2s; display: flex; align-items: center; gap: 8px; }
+    .cert-chip:hover { border-color: var(--accent); color: #a5b4fc; }
+    .cert-chip::before { content: '🎖'; font-size: 0.9rem; }
+    #contact { background: var(--bg); }
+    .contact-wrapper { max-width: 700px; margin: 0 auto; text-align: center; }
+    .contact-wrapper .section-title { margin-bottom: 0.5rem; }
+    .contact-sub { color: var(--muted); font-size: 1rem; margin-bottom: 3rem; }
+    .contact-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 3rem; }
+    .contact-link { display: inline-flex; align-items: center; gap: 10px; background: var(--card-bg); border: 1px solid var(--border); border-radius: 100px; padding: 0.8rem 1.6rem; font-size: 0.9rem; color: var(--muted); text-decoration: none; transition: all 0.2s; }
+    .contact-link:hover { border-color: var(--accent); color: #a5b4fc; transform: translateY(-3px); box-shadow: 0 10px 30px rgba(99,102,241,0.15); }
+    .contact-link svg { width: 18px; height: 18px; opacity: 0.7; }
+    .avail-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(16,185,129,0.1); border: 1px solid rgba(16,185,129,0.3); border-radius: 100px; padding: 10px 24px; font-size: 0.88rem; color: #6ee7b7; }
+    .avail-badge .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); animation: pulse 2s infinite; }
+    footer { text-align: center; padding: 2rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.83rem; }
+    .scroll-top { position: fixed; bottom: 2rem; right: 2rem; width: 44px; height: 44px; border-radius: 12px; background: var(--accent); color: #fff; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; opacity: 0; transform: translateY(20px); transition: all 0.3s; z-index: 99; font-size: 1.1rem; }
+    .scroll-top.visible { opacity: 1; transform: translateY(0); }
+    .scroll-top:hover { background: var(--accent2); transform: translateY(-3px); }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeLeft { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: translateX(0); } }
+    .cursor-glow { position: fixed; width: 300px; height: 300px; border-radius: 50%; background: radial-gradient(circle, rgba(99,102,241,0.06) 0%, transparent 70%); pointer-events: none; z-index: 0; transform: translate(-50%, -50%); transition: opacity 0.3s; }
+  </style>
+</head>
+<body>
+
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">Pum</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section id="hero">
+  <div class="hero-glow hero-glow-1"></div>
+  <div class="hero-glow hero-glow-2"></div>
+  <div class="hero-content">
+    <div class="hero-tag"><span class="dot"></span>Available for opportunities</div>
+    <h1 class="hero-name">Lê Bá Tùng</h1>
+    <p class="hero-title"><span>Frontend Developer</span><br>crafting modern web experiences</p>
+    <p class="hero-desc">Building pixel-perfect, performant interfaces with React, Next.js & TypeScript. Passionate about clean code, great UX, and turning Figma designs into reality.</p>
+    <div class="hero-ctas">
+      <a href="#projects" class="btn-primary">View Projects ↓</a>
+      <a href="#contact" class="btn-secondary">Let's Connect →</a>
+    </div>
+  </div>
+  <div class="hero-badges">
+    <div class="tech-badge">⚛️ React.js</div>
+    <div class="tech-badge">▲ Next.js</div>
+    <div class="tech-badge">🔷 TypeScript</div>
+    <div class="tech-badge">🎨 TailwindCSS</div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="section-header">
+    <div class="section-tag">Who I Am</div>
+    <h2 class="section-title">About Me</h2>
+  </div>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>Hi! I'm a <strong>Frontend Developer</strong> based in Ho Chi Minh City, currently completing my Bachelor's degree in Information Technology at Swinburne University of Technology (graduating 2026).</p>
+      <p>I've built production-ready applications across two internships, developed full-stack platforms, and love turning <strong>complex UX challenges</strong> into clean, accessible interfaces.</p>
+      <p>I'm experienced in working in <strong>Agile/Scrum teams</strong>, integrating REST APIs, and shipping responsive, cross-browser-compatible products on time.</p>
+    </div>
+    <div class="about-stats reveal">
+      <div class="stat-card"><div class="stat-num" data-target="15">0</div><div class="stat-label">React Components Built</div></div>
+      <div class="stat-card"><div class="stat-num" data-target="6">0</div><div class="stat-label">API Endpoints Integrated</div></div>
+      <div class="stat-card"><div class="stat-num" data-target="2">0</div><div class="stat-label">Internships Completed</div></div>
+      <div class="stat-card"><div class="stat-num" data-target="4">0</div><div class="stat-label">Live Projects Deployed</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="section-header">
+    <div class="section-tag">What I Use</div>
+    <h2 class="section-title">Technical Skills</h2>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-category reveal">
+      <div class="skill-cat-title">Frontend</div>
+      <div class="skill-chips">
+        <span class="chip">React.js</span><span class="chip">Next.js</span><span class="chip">TypeScript</span>
+        <span class="chip">JavaScript</span><span class="chip">TailwindCSS</span><span class="chip">HTML / CSS</span>
+      </div>
+    </div>
+    <div class="skill-category reveal">
+      <div class="skill-cat-title">Backend & Database</div>
+      <div class="skill-chips">
+        <span class="chip teal">NestJS</span><span class="chip teal">Node.js</span>
+        <span class="chip teal">MongoDB</span><span class="chip teal">REST APIs</span>
+      </div>
+    </div>
+    <div class="skill-category reveal">
+      <div class="skill-cat-title">Tools & Methods</div>
+      <div class="skill-chips">
+        <span class="chip green">Git / GitHub</span><span class="chip green">Figma</span>
+        <span class="chip green">Jira</span><span class="chip green">Agile / Scrum</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="section-header">
+    <div class="section-tag">My Journey</div>
+    <h2 class="section-title">Work Experience</h2>
+  </div>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="exp-card">
+        <div class="exp-header">
+          <div><div class="exp-title">Frontend Web Developer Intern</div><div class="exp-company">Chez Dental Clinic</div></div>
+          <span class="exp-date">Nov 2025 – Feb 2026</span>
+        </div>
+        <ul class="exp-list">
+          <li>Developed 4 key platform pages using Next.js, TypeScript, and TailwindCSS.</li>
+          <li>Integrated 6+ REST API endpoints and built 15+ reusable React components.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="exp-card">
+        <div class="exp-header">
+          <div><div class="exp-title">Frontend Web Developer Intern</div><div class="exp-company">Luminex Technology Co., Ltd</div></div>
+          <span class="exp-date">Apr 2025 – Jul 2025</span>
+        </div>
+        <ul class="exp-list">
+          <li>Built and maintained web features using ReactJS and TypeScript.</li>
+          <li>Translated 10+ UI/UX screens into reusable React components.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="section-header">
+    <div class="section-tag">What I've Built</div>
+    <h2 class="section-title">Projects</h2>
+  </div>
+  <div class="projects-grid">
+    <div class="project-card">
+      <div class="project-icon">💼</div>
+      <div><div class="project-name">HireWise</div></div>
+      <p class="project-desc">A full-stack job platform with job listing, candidate filtering, and application tracking.</p>
+      <div class="project-stack"><span class="stack-tag">React</span><span class="stack-tag">NestJS</span><span class="stack-tag">MongoDB</span></div>
+      <a href="https://hirewise-mu.vercel.app/" target="_blank" class="project-link">Visit Live Site</a>
+    </div>
+    <div class="project-card">
+      <div class="project-icon">💊</div>
+      <div><div class="project-name">Long Chau Pharmacy</div></div>
+      <p class="project-desc">Responsive pharmacy management UI with REST API integration and WCAG standards.</p>
+      <div class="project-stack"><span class="stack-tag">React</span><span class="stack-tag">TypeScript</span><span class="stack-tag">TailwindCSS</span></div>
+      <a href="https://longchaupmc.vercel.app/" target="_blank" class="project-link">Visit Live Site</a>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="section-header">
+    <div class="section-tag">Academic Background</div>
+    <h2 class="section-title">Education</h2>
+  </div>
+  <div class="edu-card reveal">
+    <div class="edu-icon">🎓</div>
+    <div>
+      <div class="edu-degree">Bachelor of Information Technology</div>
+      <div class="edu-school">Swinburne University of Technology</div>
+      <div class="edu-meta">2022 – 2026 · GPA: Good Standing</div>
+    </div>
+  </div>
+  <div class="certs reveal">
+    <span class="cert-chip">IELTS 6.0 (2022)</span>
+    <span class="cert-chip">CCNA – Cisco Certified Network Associate (2023)</span>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact-wrapper reveal">
+    <div class="section-tag">Get In Touch</div>
+    <h2 class="section-title">Let's Work Together</h2>
+    <div class="contact-links">
+      <a href="mailto:bumleba2910@gmail.com" class="contact-link">Email</a>
+      <a href="https://linkedin.com/in/le-ba-tung-dev/" target="_blank" class="contact-link">LinkedIn</a>
+      <a href="https://github.com/LEBATUNG2910" target="_blank" class="contact-link">GitHub</a>
+    </div>
+    <div class="avail-badge"><span class="dot"></span>Available immediately · Hybrid & Remote</div>
+  </div>
+</section>
+
+<footer>
+  <p>Designed &amp; built by Lê Bá Tùng &nbsp;·&nbsp; Ho Chi Minh City, Vietnam</p>
+</footer>
+
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script src="main.js" defer></script>
+</body>
+</html>
